@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio financiero · Informe ejecutivo</title>
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--ink:#1e293b;--mu:#64748b;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#eaf1ff 0%,#f5eeff 50%,#e9fbf4 100%) fixed;border-top:6px solid transparent;border-image:linear-gradient(90deg,#2563eb,#14b8a6,#f59e0b,#ec4899,#8b5cf6) 1;min-height:100vh}
+#app{max-width:1120px;margin:0 auto;padding:14px 14px 60px}
+h1,h2,h3{margin:0 0 8px;line-height:1.25}h2{font-size:20px;color:#1e3a8a}h3{font-size:16px;color:#1e3a8a}
+.mu{color:var(--mu)}.sm{font-size:13px}.r{text-align:right}.c{text-align:center}
+.hero{background:linear-gradient(120deg,#1e40af,#7c3aed 60%,#ec4899);color:#fff;border-radius:20px;padding:16px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 10px 24px -12px #7c3aed}
+.hero b{font-size:19px}.hero .sm{color:rgba(255,255,255,.85)}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(40,50,120,.09)}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:9px 18px;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;font-weight:700;box-shadow:0 5px 12px -5px #4f46e5;transition:transform .12s}
+button:hover{transform:translateY(-1px)}button.sec{background:#fff;color:#6d28d9;border:1.5px solid #7c3aed;box-shadow:none}button.gr{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);box-shadow:none}
+button.s{padding:5px 13px;font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 10px;background:#fff;max-width:100%}
+textarea{width:100%}input:focus,select:focus,textarea:focus{outline:0;border-color:#7c3aed;box-shadow:0 0 0 3px #ddd6fe}
+label{display:block;font-size:12.5px;color:var(--mu);margin:8px 0 3px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border-radius:16px;padding:6px;margin:12px 0;box-shadow:0 4px 14px rgba(20,40,90,.08)}
+.tabs button{background:transparent;color:#334155;box-shadow:none;border-radius:12px}.tabs button.on{background:linear-gradient(120deg,#d97706,#fbbf24);color:#fff;box-shadow:0 4px 10px -3px #d97706}
+.tabs.sub button.on{background:linear-gradient(120deg,#4f46e5,#818cf8)}
+.bar{height:14px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#2563eb,#8b5cf6,#ec4899);border-radius:99px;transition:width .4s}
+.note{background:linear-gradient(120deg,#e0ecff,#f1e8ff);border-left:5px solid #7c3aed;border-radius:12px;padding:10px 14px;margin:10px 0}
+.note.w{background:#fff7ed;border-left-color:#f59e0b}.note.g{background:#ecfdf5;border-left-color:#16a34a}
+table{width:100%;border-collapse:collapse}th{background:#4f46e5;color:#fff;text-align:left;padding:7px 9px;font-size:12.5px}td{padding:6px 9px;border-bottom:1px solid #eef2f7;font-size:13.5px;vertical-align:top}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--bd)}tr.tt td{font-weight:800;background:#f1f5ff}tr.st td{font-weight:700;background:#fafaff}
+.op{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:11px 14px;margin:8px 0;box-shadow:0 4px 12px rgba(40,50,120,.08);border-left:8px solid #cbd5e1;cursor:pointer}
+.op.ok{border-left-color:#22c55e;background:linear-gradient(100deg,#f0fdf4,#fff)}.op.cur{border-left-color:#f59e0b;box-shadow:0 8px 20px -8px #f59e0b}
+.opn{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#d97706,#fbbf24);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}.op.ok .opn{background:linear-gradient(135deg,#16a34a,#4ade80)}
+.badge{border-radius:99px;padding:2px 11px;font-weight:700;font-size:12px;background:#eef2f7;color:#64748b}.badge.ok{background:#dcfce7;color:#15803d}.badge.w{background:#fef3c7;color:#b45309}
+.doc{border:1px solid #cfd8e6;border-radius:12px;overflow:hidden;background:#fff;font-size:13.5px}
+.doc .dh{background:linear-gradient(120deg,#1e40af,#7c3aed);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.doc .pr{display:flex;gap:8px;padding:4px 12px;border-bottom:1px solid #eef2f7}.doc .pr span{color:#64748b;min-width:140px}
+.doc .tr{display:flex;justify-content:flex-end;gap:18px;padding:4px 12px}.doc .nt{padding:7px 12px;background:#fffbeb;font-size:12.5px}
+.rowe{display:grid;grid-template-columns:1fr 130px 150px;gap:8px;align-items:center;margin:6px 0}
+.rowe.ok select{border-color:#22c55e;background:#f0fdf4}.rowe.no select{border-color:#ef4444;background:#fef2f2}
+@media(max-width:700px){.rowe{grid-template-columns:1fr 1fr}.rowe b{grid-column:1/3}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{border-radius:16px;padding:12px 14px;color:#fff}.kpi span{display:block;font-size:12.5px;opacity:.9}.kpi b{font-size:21px}
+.kpi:nth-child(1){background:linear-gradient(135deg,#2563eb,#60a5fa)}.kpi:nth-child(2){background:linear-gradient(135deg,#0d9488,#2dd4bf)}.kpi:nth-child(3){background:linear-gradient(135deg,#7c3aed,#a78bfa)}.kpi:nth-child(4){background:linear-gradient(135deg,#ea580c,#fbbf24)}
+.ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.ind .card{margin:0}
+.ih{display:flex;justify-content:space-between;gap:8px;align-items:center}.iv{font-size:24px;font-weight:800;color:#4f46e5;margin:2px 0}
+.sg{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:#eef2f7;color:#64748b}.sg.g{background:#dcfce7;color:#15803d}.sg.y{background:#fef3c7;color:#b45309}.sg.r{background:#fee2e2;color:#b91c1c}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.mayor{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.login{max-width:500px;margin:7vh auto}
+#pres{position:fixed;inset:0;background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#581c87);color:#fff;z-index:100;display:none;flex-direction:column}
+#pres .sl{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 7vw;overflow:auto}
+#pres h1{font-size:clamp(26px,4.4vw,48px);margin:0 0 14px}#pres h2{color:#fff;font-size:clamp(22px,3.4vw,38px);margin-bottom:16px;border-bottom:4px solid #f59e0b;padding-bottom:8px}
+#pres p,#pres li{font-size:clamp(16px,2.2vw,26px);line-height:1.45}#pres ul{padding-left:26px}
+#pres .ft{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:rgba(0,0,0,.28);font-size:14px;gap:10px;flex-wrap:wrap}
+#pres .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}#pres .kp div{background:rgba(255,255,255,.12);border-radius:18px;padding:16px}#pres .kp span{display:block;font-size:15px;opacity:.85}#pres .kp b{font-size:clamp(22px,3vw,34px)}
+#pres .it{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}#pres .it div{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 16px}#pres .it b{display:block;font-size:20px}
+.cp{position:fixed;right:8px;bottom:4px;font-size:10px;color:#7a8aa3;opacity:.8;pointer-events:none}
+@media print{.hero,.tabs,.cp,button{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="pres"></div>
+<div class="cp">© 2026 Gabriel Torres Oviedo · PAMAVA · Todos los derechos reservados</div>
+<script src="datos.js"></script>
+<script>
+/* © 2026 Gabriel Torres Oviedo – PAMAVA. Todos los derechos reservados. Prohibida su copia, modificación o distribución sin autorización escrita. */
+(function(){var H=location.hostname,OK=['pamava54.github.io','localhost','127.0.0.1'];
+ if(H&&OK.indexOf(H)<0){document.body.innerHTML='<div style="font-family:Arial;text-align:center;padding:50px"><h2>Copia no autorizada</h2><p>Este software es propiedad de Gabriel Torres Oviedo (PAMAVA) y esta no es su dirección oficial.</p></div>';throw new Error('Dominio no autorizado')}})();
+
+const HASHES=["f6449f39667ac6410a0039b527432ab9b8d71b738c3cfaca1962e58b64675bf9", "ddd2c6f47d3470caff33da5a287646bad841a2c012a61ee966e313f025a7edc0", "624841060b6279c9828b3cadb26805de4f337b928cafe0c0f97c46049272b00c", "86dbadb3df53d8246f85196e6f95f6fa17544b6c84db0f5c62171cb184b6020a", "2bea34ebd826cdde681eca7bb807ae7671ee8c57c0fbf885f74bb037e4b75e8b", "6d7e0ec135d2877a611ee427fb203236e1a3a88fbae1b45a045f309eba2e4f6e", "c1a9311dc8ea1af04ef1056e21f654fc1b75eb906d3ab98f6da53522136f7670", "22cbb88b5141e57e80670821924b97359e76ca377ebe9ef34d1a2c56d297a9b1", "98a8eaa62f640c2240a1496036573306161ccda7a4f8ec1f647e381118b27590", "efb925fa3dbba7ef70c0248f0f85aa0af7bd695f168e6a35f9a611f8a7405b0b"];
+const ACC={'110505':'Caja general','111005':'Bancos (cuenta corriente)','130505':'Clientes nacionales','135515':'Retención en la fuente a favor','143505':'Inventario de mercancías','152405':'Muebles y enseres','152805':'Equipo de cómputo','159220':'Depreciación acumulada de equipo de cómputo','220505':'Proveedores nacionales','233595':'Otros costos y gastos por pagar','236540':'Retención en la fuente por compras','240801':'IVA generado (por pagar)','240802':'IVA descontable (a favor)','250505':'Salarios por pagar','310505':'Capital social','413595':'Ingresos por ventas y servicios','421005':'Intereses ganados','510506':'Sueldos','512010':'Arrendamientos','513530':'Energía eléctrica','513535':'Teléfono e internet','516020':'Gasto de depreciación de equipo de cómputo','519530':'Útiles, papelería y fotocopias','530505':'Gastos bancarios','613595':'Costo de ventas'};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'$ '+Math.round(n||0).toLocaleString('es-CO');
+let S=null,E=null,tab='ops',sub='diario',cur=1,esc2=0,sl=0,T0=0;
+
+/* ---------- acceso ---------- */
+async function sha(s){const b=new TextEncoder().encode('PAMAVA-LAB|'+s.trim().toUpperCase());const d=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function loginView(){$('#app').innerHTML=`<div class="login"><div class="card"><h2>📊 Laboratorio financiero</h2><p class="mu">Registra las operaciones clave de tu empresa en poco tiempo, mira el resultado de todo el ejercicio, analízalo y presenta tu <b>informe ejecutivo</b> a tus compañeros.</p>
+ <label>Tu nombre completo</label><input id="nom" style="width:100%" placeholder="Ej: Ana María Pérez Gómez"><label>Tu código de empresa</label><input id="cod" style="width:100%" placeholder="Ej: LF-7K4M2Q" autocomplete="off">
+ <p><button id="go" style="width:100%">Entrar a mi empresa</button></p><p id="msg" class="sm" style="color:#b91c1c;min-height:20px"></p><div class="note sm">El código te lo da tu profesor. Tu trabajo se guarda solo en este navegador. Si cambias de computador, empieza de nuevo.</div></div></div>`;
+ $('#go').onclick=entrar;$('#cod').onkeydown=e=>{if(e.key==='Enter')entrar()}}
+async function entrar(){const nom=$('#nom').value.trim(),m=$('#msg');if(nom.length<3){m.textContent='Escribe tu nombre completo.';return}
+ const i=HASHES.indexOf(await sha($('#cod').value));if(i<0){m.textContent='Ese código no existe. Revísalo con tu profesor.';return}
+ sessionStorage.setItem('lab_ses',JSON.stringify({n:i+1,nom}));arrancar()}
+function arrancar(){let ses;try{ses=JSON.parse(sessionStorage.getItem('lab_ses'))}catch(e){}
+ if(!ses||!LAB[ses.n]){loginView();return}
+ E=LAB[ses.n];let raw=null;try{raw=localStorage.getItem('lab_s_'+ses.n)}catch(e){}
+ try{S=raw?JSON.parse(raw):null}catch(e){S=null}
+ if(!S||S.nombre!==ses.nom){S={n:ses.n,nombre:ses.nom,ents:{},int:{},inf:{res:'',hall:['','',''],ries:['',''],rec:[{a:'',r:'',p:''},{a:'',r:'',p:''},{a:'',r:'',p:''}],con:''}}}
+ const sig=E.ops.find(o=>!(S.ents[o.id]&&S.ents[o.id].ok));cur=sig?sig.id:0;render()}
+function save(){try{localStorage.setItem('lab_s_'+S.n,JSON.stringify(S))}catch(e){}}
+function salir(){sessionStorage.removeItem('lab_ses');S=null;loginView()}
+
+/* ---------- libro contable del estudiante ---------- */
+function mk(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function orden(o){const r=mk(o.id*977+S.n*131),idx=o.lines.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx}
+function lineas(){const J=[];E.ops.forEach(o=>{const e=S.ents[o.id];if(e&&e.ok)o.lines.forEach(l=>J.push({c:l[0],de:l[1]==='D'?l[2]:0,ha:l[1]==='H'?l[2]:0,op:o}))});return J}
+const bal=(J,p)=>J.filter(x=>x.c.startsWith(p)).reduce((s,x)=>s+x.de-x.ha,0);
+const hechas=()=>E.ops.filter(o=>S.ents[o.id]&&S.ents[o.id].ok).length;
+
+/* ---------- pantalla principal ---------- */
+function render(){if(!S){loginView();return}
+ const n=hechas(),tot=E.ops.length,pct=Math.round(n*100/tot);
+ const T=[['ops','1 · Registrar operaciones'],['res','2 · Resultados del ejercicio'],['ana','3 · Análisis'],['inf','4 · Informe ejecutivo'],['pre','5 · Presentación']];
+ let h=`<div class="hero"><div><b>${esc(E.nombre)}</b><div class="sm">NIT ${esc(E.nit)} · ${esc(E.actividad)} · octubre de 2026</div></div><div class="sm" style="text-align:right">${esc(S.nombre)}<br><button class="gr s" onclick="salir()">Salir</button></div></div>
+ <div class="card" style="margin-top:12px;padding:10px 16px"><b>${n} de ${tot} operaciones registradas (${pct} %)</b><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div class="tabs">${T.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
+ if(tab==='ops')h+=vOps();else if(tab==='res')h+=vRes();else if(tab==='ana')h+=vAna();else if(tab==='inf')h+=vInf();else h+=vPre();
+ $('#app').innerHTML=h}
+
+/* ---------- 1. operaciones ---------- */
+function docH(d){return `<div class="doc"><div class="dh"><b>${esc(d.tit)}</b><span>${esc(d.num)} · ${esc(d.fecha)}</span></div>${(d.partes||[]).map(p=>`<div class="pr"><span>${esc(p[0])}</span><b>${esc(p[1])}</b></div>`).join('')}${d.filas?`<div class="tw"><table><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">Valor unitario</th><th class="r">Total</th></tr>${d.filas.map(f=>`<tr><td>${esc(f[0])}</td><td class="r">${f[1]}</td><td class="r">${fmt(f[2])}</td><td class="r">${fmt(f[3])}</td></tr>`).join('')}</table></div>`:''}${(d.tot||[]).map(t=>`<div class="tr"><span>${esc(t[0])}</span><b>${esc(t[1])}</b></div>`).join('')}${d.nota?`<div class="nt">${esc(d.nota)}</div>`:''}</div>`}
+function vOps(){let h=`<div class="note"><b>Cómo se hace:</b> abre cada operación, lee el documento y, para cada valor, elige <b>la cuenta</b> y si va al <b>Debe</b> o al <b>Haber</b>. Los valores ya vienen del documento. Cuando todas estén bien, el sistema arma solo los estados financieros.</div>`;
+ E.ops.forEach(o=>{const e=S.ents[o.id]||{},ok=!!e.ok,open=cur===o.id;
+  h+=`<div class="op ${ok?'ok':''} ${open?'cur':''}" onclick="cur=${open?0:o.id};render()"><div class="opn">${ok?'✓':o.id}</div><div style="flex:1"><b>${esc(o.t)}</b><div class="sm mu">Día ${o.dia} de octubre</div></div>${ok?`<span class="badge ok">${e.ayuda?'Con ayuda':'Listo'}</span>`:'<span class="badge">Pendiente</span>'}</div>`;
+  if(open)h+=vOp(o,e)});
+ return h}
+function vOp(o,e){const rows=e.rows||[],ord=orden(o),res=e.res||[];
+ let h=`<div class="card" style="border-left:6px solid #f59e0b">${docH(o.doc)}<div class="note sm" style="margin-top:10px"><b>Idea clave:</b> ${esc(o.pista)}</div><h3 style="margin-top:10px">Tu asiento contable</h3>`;
+ ord.forEach((li,k)=>{const r=rows[li]||{c:'',s:''},st=res[li]===1?'ok':res[li]===0?'no':'',v=o.lines[li][2];
+  h+=`<div class="rowe ${st}"><b>Valor ${fmt(v)}</b><select onchange="setRow(${o.id},${li},'s',this.value)" ${e.ok?'disabled':''}><option value="">¿Debe o Haber?</option><option value="D" ${r.s==='D'?'selected':''}>Debe</option><option value="H" ${r.s==='H'?'selected':''}>Haber</option></select><select onchange="setRow(${o.id},${li},'c',this.value)" ${e.ok?'disabled':''}><option value="">Elige la cuenta…</option>${Object.keys(ACC).map(c=>`<option value="${c}" ${r.c===c?'selected':''}>${c} · ${esc(ACC[c])}</option>`).join('')}</select></div>`});
+ if(e.msg)h+=`<div class="note ${e.ok?'g':'w'} sm">${e.msg}</div>`;
+ if(!e.ok){h+=`<p><button onclick="comprobar(${o.id})">Comprobar</button> ${(e.tries||0)>=2?`<button class="sec" onclick="verSol(${o.id})">Ver la solución</button>`:''}</p>`}
+ else{const nx=E.ops.find(x=>!(S.ents[x.id]&&S.ents[x.id].ok));h+=nx?`<p><button onclick="cur=${nx.id};render()">Siguiente operación →</button></p>`:`<p><button onclick="tab='res';render()">¡Listo! Ver resultados →</button></p>`}
+ return h+'</div>'}
+function setRow(id,li,k,v){const e=S.ents[id]=S.ents[id]||{rows:[]};e.rows=e.rows||[];e.rows[li]=e.rows[li]||{c:'',s:''};e.rows[li][k]=v;save()}
+function comprobar(id){const o=E.ops.find(x=>x.id===id),e=S.ents[id]=S.ents[id]||{rows:[]},used=[],res=[];let bien=0,falta=0;
+ o.lines.forEach((l,i)=>{const r=(e.rows||[])[i]||{c:'',s:''};if(!r.c||!r.s){falta++;res[i]=-1;return}
+  const j=o.lines.findIndex((x,k)=>!used.includes(k)&&x[0]===r.c&&x[1]===r.s&&x[2]===l[2]);
+  if(j>=0&&o.lines[j][2]===l[2]){used.push(j);res[i]=1;bien++}else res[i]=0});
+ e.res=res;e.tries=(e.tries||0)+1;
+ if(falta){e.msg='Completa todas las filas (cuenta y Debe/Haber) antes de comprobar.';e.tries--}
+ else if(bien===o.lines.length){e.ok=true;e.msg='¡Correcto! Operación registrada.'}
+ else e.msg=`Van ${bien} de ${o.lines.length} filas bien. Las que están en rojo tienen mal la cuenta o el lado (Debe/Haber). Piensa: ¿qué aumenta o disminuye con esta operación?`;
+ save();render()}
+function verSol(id){const o=E.ops.find(x=>x.id===id),e=S.ents[id];e.rows=o.lines.map(l=>({c:l[0],s:l[1]}));e.res=o.lines.map(()=>1);e.ok=true;e.ayuda=true;e.msg='Esta es la solución. Estúdiala: '+o.lines.map(l=>(l[1]==='D'?'Debe ':'Haber ')+l[0]+' '+ACC[l[0]]).join(' · ');save();render()}
+
+/* ---------- 2. resultados ---------- */
+function vRes(){const J=lineas(),n=hechas(),tot=E.ops.length;
+ const S2=[['diario','Libro diario'],['mayor','Libro mayor'],['bp','Balance de prueba'],['er','Estado de resultados'],['bg','Balance general'],['fe','Flujo de efectivo']];
+ let h=`<div class="tabs sub">${S2.map(t=>`<button class="${sub===t[0]?'on':''}" onclick="sub='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
+ h+=n<tot?`<div class="note w"><b>Faltan ${tot-n} operaciones.</b> Estos estados se arman solo con las operaciones que ya registraste bien.</div>`:`<div class="note g"><b>¡Ejercicio completo!</b> Estos son los estados financieros de todo el mes. Pasa a la pestaña 3 para analizarlos.</div>`;
+ if(!J.length)return h+'<div class="card">Aún no hay operaciones registradas.</div>';
+ const cs=[...new Set(J.map(x=>x.c))].sort();
+ if(sub==='diario'){h+=E.ops.filter(o=>S.ents[o.id]&&S.ents[o.id].ok).map(o=>`<div class="card"><b>${o.id}. ${esc(o.t)}</b> <span class="sm mu">· ${o.dia} oct. 2026</span><div class="tw"><table><tr><th>Cuenta</th><th>Nombre</th><th class="r">Debe</th><th class="r">Haber</th></tr>${o.lines.map(l=>`<tr><td>${l[0]}</td><td>${esc(ACC[l[0]])}</td><td class="r">${l[1]==='D'?fmt(l[2]):''}</td><td class="r">${l[1]==='H'?fmt(l[2]):''}</td></tr>`).join('')}</table></div></div>`).join('')}
+ else if(sub==='mayor'){h+=`<div class="mayor">${cs.map(c=>{let s=0;return `<div class="card" style="margin:0"><b>${c} · ${esc(ACC[c])}</b><div class="tw"><table><tr><th>Op.</th><th class="r">Debe</th><th class="r">Haber</th></tr>${J.filter(x=>x.c===c).map(x=>{s+=x.de-x.ha;return `<tr><td>${x.op.id}</td><td class="r">${x.de?fmt(x.de):''}</td><td class="r">${x.ha?fmt(x.ha):''}</td></tr>`}).join('')}<tr class="tt"><td>Saldo</td><td class="r" colspan="2">${fmt(Math.abs(s))} ${s>=0?'(deudor)':'(acreedor)'}</td></tr></table></div></div>`}).join('')}</div>`}
+ else if(sub==='bp'){let a=0,b=0,c1=0,c2=0;h+=`<div class="card"><div class="tw"><table><tr><th>Cuenta</th><th>Nombre</th><th class="r">Debe</th><th class="r">Haber</th><th class="r">Saldo deudor</th><th class="r">Saldo acreedor</th></tr>${cs.map(c=>{const d=J.filter(x=>x.c===c).reduce((s,x)=>s+x.de,0),k=J.filter(x=>x.c===c).reduce((s,x)=>s+x.ha,0),s=d-k;a+=d;b+=k;if(s>0)c1+=s;else c2-=s;return `<tr><td>${c}</td><td>${esc(ACC[c])}</td><td class="r">${fmt(d)}</td><td class="r">${fmt(k)}</td><td class="r">${s>0?fmt(s):''}</td><td class="r">${s<0?fmt(-s):''}</td></tr>`}).join('')}<tr class="tt"><td colspan="2">TOTALES</td><td class="r">${fmt(a)}</td><td class="r">${fmt(b)}</td><td class="r">${fmt(c1)}</td><td class="r">${fmt(c2)}</td></tr></table></div><p>${a===b&&c1===c2?'<span class="badge ok">✓ Cuadra: el Debe es igual al Haber</span>':'<span class="badge w">No cuadra</span>'}</p></div>`}
+ else if(sub==='er'){const R=calc(J),L=(l,v,b)=>`<tr class="${b?'tt':''}"><td>${l}</td><td class="r">${fmt(v)}</td></tr>`;h+=`<div class="card"><h3>Estado de resultados · octubre de 2026</h3><div class="tw"><table><tr><th>Concepto</th><th class="r">Valor</th></tr>${L('Ingresos por ventas y servicios',R.V,1)}${L('(−) Costo de ventas',R.C)}${L('Utilidad bruta',R.UB,1)}${['510506','512010','513530','513535','519530','516020'].filter(c=>bal(J,c)).map(c=>L('(−) '+ACC[c],bal(J,c))).join('')}${L('Total gastos de operación',R.G,1)}${L('Utilidad antes de impuestos',R.UN,1)}</table></div><p class="sm mu">En esta práctica no se calcula el impuesto de renta.</p></div>`}
+ else if(sub==='bg'){const R=calc(J),L=(l,v,b)=>`<tr class="${b?'tt':''}"><td>${l}</td><td class="r">${fmt(v)}</td></tr>`,iva=-bal(J,'2408');h+=`<div class="card"><h3>Balance general · 31 de octubre de 2026</h3><div class="g2"><div class="tw"><table><tr><th>ACTIVOS</th><th class="r">Valor</th></tr>${L('Caja general',bal(J,'110505'))}${L('Bancos',bal(J,'111005'))}${L('Clientes',bal(J,'130505'))}${L('Inventarios',bal(J,'143505'))}${iva<0?L('IVA a favor',-iva):''}${L('Equipo de cómputo',bal(J,'152805'))}${L('(−) Depreciación acumulada',bal(J,'1592'))}${L('TOTAL ACTIVOS',R.act,1)}</table></div>
+ <div class="tw"><table><tr><th>PASIVOS Y PATRIMONIO</th><th class="r">Valor</th></tr>${L('Proveedores',-bal(J,'220505'))}${iva>0?L('IVA por pagar',iva):''}${L('TOTAL PASIVOS',R.pas,1)}${L('Capital social',-bal(J,'31'))}${L('Utilidad del período',R.UN)}${L('TOTAL PATRIMONIO',R.pat,1)}${L('PASIVOS + PATRIMONIO',R.pas+R.pat,1)}</table></div></div><p>${R.act===R.pas+R.pat?'<span class="badge ok">✓ Activos = Pasivos + Patrimonio</span>':'<span class="badge w">No cuadra</span>'}</p></div>`}
+ else{h+=vFE(J)}
+ return h}
+function vFE(J){const cash=['110505','111005'],G={};E.ops.forEach(o=>{const e=S.ents[o.id];if(!(e&&e.ok))return;const v=o.lines.filter(l=>cash.includes(l[0])).reduce((s,l)=>s+(l[1]==='D'?l[2]:-l[2]),0);if(!v)return;
+  const k=o.k==='aportes'?'f':/^venta|^cobro/.test(o.k)?'cob':/^compra|^pagoProv/.test(o.k)?'prov':o.k==='nomina'?'nom':'gas';G[k]=(G[k]||0)+v});
+ const L=(l,v,b)=>`<tr class="${b?'tt':''}"><td>${l}</td><td class="r">${fmt(v)}</td></tr>`,op=(G.cob||0)+(G.prov||0)+(G.gas||0)+(G.nom||0),f=G.f||0,fin=op+f,real=bal(J,'1105')+bal(J,'1110');
+ return `<div class="card"><h3>Flujo de efectivo (método directo)</h3><p class="sm mu">Solo cuenta el dinero que de verdad entró o salió de caja y bancos. Las ventas a crédito no cobradas no aparecen aquí.</p><div class="tw"><table><tr><th>Concepto</th><th class="r">Valor</th></tr><tr class="st"><td colspan="2">ACTIVIDADES DE OPERACIÓN</td></tr>${L('Cobros a clientes (ventas de contado y abonos)',G.cob||0)}${L('Pagos a proveedores',G.prov||0)}${L('Pagos de gastos (arriendo y servicios)',G.gas||0)}${L('Pago de nómina',G.nom||0)}${L('Efectivo neto de operación',op,1)}<tr class="st"><td colspan="2">ACTIVIDADES DE INVERSIÓN</td></tr>${L('Compra de equipo (se compró a crédito: no salió dinero)',0)}<tr class="st"><td colspan="2">ACTIVIDADES DE FINANCIACIÓN</td></tr>${L('Aportes de los socios',f)}${L('Variación neta del efectivo',fin,1)}${L('(+) Efectivo al inicio',0)}${L('Efectivo al final',fin,1)}</table></div><p>${fin===real?'<span class="badge ok">✓ Coincide con Caja + Bancos del balance</span>':'<span class="badge w">No coincide con Caja + Bancos</span>'}</p></div>`}
+function calc(J){const b=p=>bal(J,p),V=-b('41'),C=b('61'),G=b('51')+b('53'),UB=V-C,UN=UB-G,act=b('1'),pas=-b('2')+(b('2408')>0?b('2408')*0:0);
+ return{V,C,G,UB,UO:UB-b('51'),UN,act,pas:-b('2'),pat:act+b('2'),b}}
+
+/* ---------- 3. análisis ---------- */
+function indic(J){const b=p=>bal(J,p),act=b('1'),pas=-b('2'),pat=act-pas,AC=b('11')+b('12')+b('13')+b('14'),PC=pas,inv=b('14'),cli=b('13'),prov=-b('22'),V=-b('41'),C=b('61'),G51=b('51'),G53=b('53'),UB=V-C,UO=UB-G51,UN=UO-G53,
+ compras=J.filter(x=>x.c==='143505'&&/^compra/.test(x.op.k)).reduce((s,x)=>s+x.de,0),dv=(a,c)=>c?a/c:null,fijos=G51+G53,mc=V?1-C/V:null,PE=mc?fijos/mc:null,
+ sem=(v,g,y,iv)=>{if(v==null||isNaN(v))return null;if(iv)return v<=g?'g':v<=y?'y':'r';return v>=g?'g':v>=y?'y':'r'};
+ const I=[
+ {k:'rc',n:'Razón corriente',f:'Activo corriente ÷ Pasivo corriente',v:dv(AC,PC),u:'x',s:sem(dv(AC,PC),1.5,1),ref:'Ideal: 1,5 o más. Menos de 1 = no alcanza para pagar lo que vence pronto.'},
+ {k:'pa',n:'Prueba ácida',f:'(Activo corriente − Inventarios) ÷ Pasivo corriente',v:dv(AC-inv,PC),u:'x',s:sem(dv(AC-inv,PC),1,0.7),ref:'Ideal: 1 o más. Mide liquidez sin contar el inventario.'},
+ {k:'kt',n:'Capital de trabajo',f:'Activo corriente − Pasivo corriente',v:AC-PC,u:'$',s:(AC-PC)>0?'g':'r',ref:'Debe ser positivo: es lo que queda para operar después de pagar las deudas de corto plazo.'},
+ {k:'en',n:'Nivel de endeudamiento',f:'Pasivo total ÷ Activo total',v:dv(pas,act),u:'%',s:sem(dv(pas,act),0.5,0.7,1),ref:'Hasta 50 % es cómodo; más de 70 % es riesgo alto.'},
+ {k:'ap',n:'Apalancamiento',f:'Pasivo total ÷ Patrimonio',v:dv(pas,pat),u:'x',s:sem(dv(pas,pat),1,2,1),ref:'Pesos de deuda por cada peso de los socios.'},
+ {k:'mb',n:'Margen bruto',f:'(Ventas − Costo de ventas) ÷ Ventas',v:dv(UB,V),u:'%',s:sem(dv(UB,V),0.25,0.15),ref:'Referencia orientativa: 25 % o más en comercio.'},
+ {k:'mo',n:'Margen operacional',f:'Utilidad operacional ÷ Ventas',v:dv(UO,V),u:'%',s:sem(dv(UO,V),0.1,0.05),ref:'Lo que deja el negocio después de sus gastos de operación.'},
+ {k:'mn',n:'Margen neto',f:'Utilidad neta ÷ Ventas',v:dv(UN,V),u:'%',s:sem(dv(UN,V),0.08,0.03),ref:'De cada $100 vendidos, cuánto queda de utilidad.'},
+ {k:'roa',n:'Rentabilidad del activo (ROA, del mes)',f:'Utilidad neta ÷ Activo total',v:dv(UN,act),u:'%',s:sem(dv(UN,act),0.015,0.005),ref:'Qué tan bien se usan los activos. Es de un solo mes.'},
+ {k:'roe',n:'Rentabilidad del patrimonio (ROE, del mes)',f:'Utilidad neta ÷ Patrimonio',v:dv(UN,pat),u:'%',s:sem(dv(UN,pat),0.02,0.008),ref:'Lo que ganan los socios sobre su inversión. Es de un solo mes.'},
+ {k:'di',n:'Días de inventario',f:'Inventario ÷ Costo de ventas × 30',v:C?inv/C*30:null,u:'d',s:sem(C?inv/C*30:null,45,90,1),ref:'Cuántos días tarda en venderse el inventario.'},
+ {k:'dc',n:'Días de cartera',f:'Clientes ÷ Ventas × 30',v:V?cli/V*30:null,u:'d',s:sem(V?cli/V*30:null,30,45,1),ref:'Cuántos días tardan los clientes en pagar (se vende a 30 días).'},
+ {k:'dp',n:'Días de proveedores',f:'Proveedores ÷ Compras × 30',v:compras?prov/compras*30:null,u:'d',s:null,ref:'Cuántos días tarda la empresa en pagar a sus proveedores.'},
+ {k:'pe',n:'Punto de equilibrio (ventas del mes)',f:'Gastos fijos ÷ (1 − Costo de ventas ÷ Ventas)',v:PE,u:'$',s:PE==null?null:(V>=PE*1.2?'g':V>=PE?'y':'r'),ref:'Ventas mínimas para no perder. Si vendes más, hay utilidad.'}];
+ return{I,AC,PC,act,pas,pat,V,C,UB,UO,UN,G51,mc,b}}
+const xv=(v,u)=>v==null||isNaN(v)?'—':u==='%'?(v*100).toFixed(1).replace('.',',')+' %':u==='x'?v.toFixed(2).replace('.',',')+' veces':u==='d'?Math.round(v)+' días':fmt(v);
+const xs=s=>s==='g'?'<span class="sg g">● Bien</span>':s==='y'?'<span class="sg y">● Atención</span>':s==='r'?'<span class="sg r">● Riesgo</span>':'<span class="sg">—</span>';
+function vAna(){const J=lineas();if(hechas()<E.ops.length)return `<div class="note w"><b>Primero termina de registrar las ${E.ops.length} operaciones.</b> El análisis se hace sobre el ejercicio completo.</div>`;
+ const R=indic(J),b=R.b,vt=(n,v,base)=>`<tr><td>${n}</td><td class="r">${fmt(v)}</td><td class="r">${base?(v/base*100).toFixed(1).replace('.',',')+' %':'—'}</td></tr>`,dV=R.V*esc2/100,UN2=R.UN+dV*(R.mc||0);
+ return `<div class="note"><b>Tu trabajo es interpretar.</b> El sistema calcula cada indicador. Tú escribes qué significa para tu empresa, por qué pasa y qué decisión tomarías. Lo que escribas pasa a tu informe y a tu presentación.</div>
+ <div class="ind">${R.I.map(i=>`<div class="card"><div class="ih"><b>${i.n}</b>${xs(i.s)}</div><div class="iv">${xv(i.v,i.u)}</div><div class="sm mu">${esc(i.f)}</div><div class="sm mu"><i>${esc(i.ref)}</i></div><label>Tu interpretación (¿qué significa y por qué?)</label><textarea rows="2" placeholder="Ej: por cada $1 de deuda corta tenemos $… porque…" onchange="S.int['${i.k}']=this.value;save()">${esc(S.int[i.k]||'')}</textarea></div>`).join('')}</div>
+ <div class="card"><h3>Descomposición DuPont</h3><p class="sm mu">ROE = Margen neto × Rotación del activo × Multiplicador del capital</p><div class="tw"><table><tr><th>Margen neto</th><th>Rotación del activo</th><th>Multiplicador (Activo ÷ Patrimonio)</th><th>ROE del mes</th></tr><tr><td>${xv(R.UN/R.V,'%')}</td><td>${(R.V/R.act).toFixed(2).replace('.',',')} veces</td><td>${(R.act/R.pat).toFixed(2).replace('.',',')} veces</td><td><b>${xv(R.UN/R.pat,'%')}</b></td></tr></table></div></div>
+ <div class="card"><h3>Análisis vertical (peso de cada cuenta)</h3><div class="g2"><div class="tw"><table><tr><th>Balance (% del activo)</th><th class="r">Valor</th><th class="r">%</th></tr>${vt('Caja y bancos',b('11'),R.act)}${vt('Clientes',b('13'),R.act)}${vt('Inventarios',b('14'),R.act)}${vt('Equipo (neto)',b('15'),R.act)}${vt('Pasivo total',R.pas,R.act)}${vt('Patrimonio',R.pat,R.act)}</table></div><div class="tw"><table><tr><th>Resultados (% de ventas)</th><th class="r">Valor</th><th class="r">%</th></tr>${vt('Ventas',R.V,R.V)}${vt('Costo de ventas',R.C,R.V)}${vt('Utilidad bruta',R.UB,R.V)}${vt('Gastos de operación',R.G51,R.V)}${vt('Utilidad neta',R.UN,R.V)}</table></div></div></div>
+ <div class="card"><h3>¿Y si cambian las ventas? (escenario)</h3><p class="sm mu">Supone que el costo de ventas sube o baja igual y que los gastos fijos no cambian.</p><p>${[-20,-10,0,10,20].map(p=>`<button class="s ${esc2===p?'':'sec'}" onclick="esc2=${p};render()">${p>0?'+':''}${p} %</button>`).join(' ')}</p><div class="tw"><table><tr><th></th><th class="r">Hoy</th><th class="r">Escenario ${esc2>0?'+':''}${esc2} %</th></tr><tr><td>Ventas</td><td class="r">${fmt(R.V)}</td><td class="r">${fmt(R.V+dV)}</td></tr><tr><td>Utilidad neta</td><td class="r">${fmt(R.UN)}</td><td class="r"><b>${fmt(UN2)}</b></td></tr><tr><td>Margen neto</td><td class="r">${xv(R.UN/R.V,'%')}</td><td class="r">${xv(UN2/(R.V+dV),'%')}</td></tr></table></div></div>`}
+
+/* ---------- 4. informe ---------- */
+function vInf(){const I=S.inf,J=lineas();if(hechas()<E.ops.length)return `<div class="note w"><b>Primero termina de registrar las ${E.ops.length} operaciones</b> para armar el informe.</div>`;
+ const R=indic(J),ni=R.I.filter(i=>(S.int[i.k]||'').trim()).length,nc=[I.res,...I.hall,...I.ries,I.con].filter(x=>(x||'').trim()).length+I.rec.filter(x=>(x.a||'').trim()).length;
+ const ta=(l,v,fn,rows,ph)=>`<label>${l}</label><textarea rows="${rows}" placeholder="${ph||''}" onchange="${fn}">${esc(v||'')}</textarea>`;
+ return `<div class="note"><b>Informe ejecutivo para la junta.</b> Se arma con tus cifras y tus interpretaciones. Tú redactas el resumen, los hallazgos, los riesgos y las recomendaciones.</div>
+ <div class="card"><b>Avance:</b> ${ni} de ${R.I.length} indicadores interpretados · ${nc} de 10 campos escritos.</div>
+ <div class="card"><h3>1. Resumen ejecutivo</h3><p class="sm mu">Máximo 5 líneas. Empieza por la conclusión: ¿cómo está la empresa y qué hay que decidir?</p>${ta('',I.res,"S.inf.res=this.value;save()",5,'La empresa cerró octubre con… Lo más importante es… Recomendamos…')}</div>
+ <div class="card"><h3>2. Hallazgos principales (con evidencia)</h3><p class="sm mu">Cada hallazgo: dato + indicador + causa. Ej.: "La razón corriente es 0,8 porque el 70 % del activo corriente está en inventario".</p>${I.hall.map((h,i)=>ta('Hallazgo '+(i+1),h,"S.inf.hall["+i+"]=this.value;save()",2)).join('')}</div>
+ <div class="card"><h3>3. Riesgos</h3><p class="sm mu">¿Qué puede salir mal si no se actúa? Sé concreto.</p>${I.ries.map((h,i)=>ta('Riesgo '+(i+1),h,"S.inf.ries["+i+"]=this.value;save()",2)).join('')}</div>
+ <div class="card"><h3>4. Recomendaciones</h3><p class="sm mu">Cada una con acción concreta, responsable y plazo.</p>${I.rec.map((r,i)=>`<div style="border-top:1px dashed #cbd5e1;padding-top:6px;margin-top:8px"><label>Recomendación ${i+1}</label><textarea rows="2" onchange="S.inf.rec[${i}].a=this.value;save()">${esc(r.a||'')}</textarea><div class="g2"><div><label>Responsable</label><input style="width:100%" value="${esc(r.r||'')}" placeholder="Ej: Gerente / Contador" onchange="S.inf.rec[${i}].r=this.value;save()"></div><div><label>Plazo</label><input style="width:100%" value="${esc(r.p||'')}" placeholder="Ej: 15 días" onchange="S.inf.rec[${i}].p=this.value;save()"></div></div></div>`).join('')}</div>
+ <div class="card"><h3>5. Conclusión</h3>${ta('',I.con,"S.inf.con=this.value;save()",2,'Una frase de cierre para la junta.')}</div>
+ <div class="card"><button onclick="imprimir()">🖨 Ver e imprimir informe (PDF)</button> <button class="sec" onclick="tab='pre';render()">Pasar a la presentación →</button>
+ <details style="margin-top:10px"><summary style="cursor:pointer;color:#6d28d9;font-weight:600">Rúbrica con la que se califica</summary><div class="tw"><table><tr><th>Criterio</th><th>Qué se espera</th><th class="r">Peso</th></tr><tr><td>Exactitud de las cifras</td><td>Las operaciones están bien registradas y los estados cuadran.</td><td class="r">20 %</td></tr><tr><td>Interpretación de indicadores</td><td>Explica qué significa cada valor, no solo lo repite.</td><td class="r">25 %</td></tr><tr><td>Causa y efecto</td><td>Los hallazgos tienen dato, indicador y causa.</td><td class="r">25 %</td></tr><tr><td>Recomendaciones</td><td>Concretas, con responsable y plazo, y salen del análisis.</td><td class="r">20 %</td></tr><tr><td>Claridad y sustentación</td><td>Resumen que empieza por la conclusión y presentación clara ante los compañeros.</td><td class="r">10 %</td></tr></table></div></details></div>`}
+function imprimir(){const I=S.inf,J=lineas(),R=indic(J),f=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+ const L=a=>a.filter(x=>(x||'').trim()).map(x=>`<li>${esc(x)}</li>`).join('')||'<li><i>Sin diligenciar</i></li>';
+ const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe ejecutivo - ${esc(E.nombre)}</title><style>body{font:13px/1.5 Arial,sans-serif;color:#1a2433;max-width:820px;margin:20px auto;padding:0 18px}h1{font-size:21px;margin:0;color:#1e3a8a}h2{font-size:15px;color:#1e3a8a;border-bottom:2px solid #c7d2fe;padding-bottom:3px;margin:20px 0 8px}table{width:100%;border-collapse:collapse;font-size:12px}th{background:#e0e7ff;text-align:left;padding:5px 7px}td{padding:5px 7px;border-bottom:1px solid #e5e7eb;vertical-align:top}.r{text-align:right;white-space:nowrap}.hd{border-bottom:3px solid #1e3a8a;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}.sm{font-size:11px;color:#6b7280}.g{color:#15803d}.y{color:#b45309}.rr{color:#b91c1c}.box{background:#f1f5ff;border-left:4px solid #1e3a8a;padding:8px 12px;border-radius:4px}ul{margin:4px 0;padding-left:20px}button{padding:8px 14px;margin-bottom:10px}@media print{button{display:none}}</style></head><body><button onclick="print()">Imprimir / Guardar como PDF</button>
+ <div class="hd"><div><h1>Informe ejecutivo financiero</h1><div>${esc(E.nombre)} · NIT ${esc(E.nit)}</div><div class="sm">Período: octubre de 2026</div></div><div class="sm" style="text-align:right">Elaborado por: <b>${esc(S.nombre)}</b><br>Fecha: ${f}</div></div>
+ <h2>1. Resumen ejecutivo</h2><div class="box">${esc(I.res||'Sin diligenciar').replace(/\n/g,'<br>')}</div>
+ <h2>2. Cifras clave</h2><table><tr><th>Concepto</th><th class="r">Valor</th><th>Concepto</th><th class="r">Valor</th></tr><tr><td>Ventas</td><td class="r">${fmt(R.V)}</td><td>Total activos</td><td class="r">${fmt(R.act)}</td></tr><tr><td>Utilidad bruta</td><td class="r">${fmt(R.UB)}</td><td>Total pasivos</td><td class="r">${fmt(R.pas)}</td></tr><tr><td>Utilidad operacional</td><td class="r">${fmt(R.UO)}</td><td>Patrimonio</td><td class="r">${fmt(R.pat)}</td></tr><tr><td>Utilidad neta</td><td class="r">${fmt(R.UN)}</td><td>Capital de trabajo</td><td class="r">${fmt(R.AC-R.PC)}</td></tr></table>
+ <h2>3. Indicadores financieros</h2><table><tr><th>Indicador</th><th class="r">Valor</th><th>Estado</th><th>Interpretación</th></tr>${R.I.map(i=>`<tr><td><b>${i.n}</b><div class="sm">${esc(i.f)}</div></td><td class="r">${xv(i.v,i.u)}</td><td class="${i.s==='g'?'g':i.s==='y'?'y':i.s==='r'?'rr':''}">${i.s==='g'?'Bien':i.s==='y'?'Atención':i.s==='r'?'Riesgo':'—'}</td><td>${esc(S.int[i.k]||'')}</td></tr>`).join('')}</table>
+ <h2>4. Hallazgos principales</h2><ul>${L(I.hall)}</ul><h2>5. Riesgos</h2><ul>${L(I.ries)}</ul>
+ <h2>6. Recomendaciones</h2><table><tr><th>Acción</th><th>Responsable</th><th>Plazo</th></tr>${I.rec.filter(r=>(r.a||'').trim()).map(r=>`<tr><td>${esc(r.a)}</td><td>${esc(r.r||'')}</td><td>${esc(r.p||'')}</td></tr>`).join('')||'<tr><td colspan="3"><i>Sin diligenciar</i></td></tr>'}</table>
+ <h2>7. Conclusión</h2><div class="box">${esc(I.con||'Sin diligenciar').replace(/\n/g,'<br>')}</div>
+ <p class="sm" style="margin-top:22px">© 2026 Gabriel Torres Oviedo · PAMAVA · Todos los derechos reservados. Cifras de práctica con fines educativos.</p></body></html>`;
+ const w=window.open('','_blank');if(!w){alert('Tu navegador bloqueó la ventana. Permite las ventanas emergentes e intenta de nuevo.');return}w.document.write(html);w.document.close()}
+
+/* ---------- 5. presentación ---------- */
+function vPre(){if(hechas()<E.ops.length)return `<div class="note w"><b>Primero termina de registrar las ${E.ops.length} operaciones</b> y escribe tu informe.</div>`;
+ return `<div class="card"><h2>🎤 Presenta tu informe a tus compañeros</h2><p>Se arma sola con lo que escribiste: portada, resumen, cifras, indicadores, hallazgos, riesgos, recomendaciones y conclusión.</p><ul class="sm"><li>Tienes unos <b>5 minutos</b>. Empieza por la conclusión.</li><li>Navega con las flechas del teclado ← → o con los botones. Con <b>Esc</b> sales.</li><li>Prepárate para preguntas como: "¿por qué bajó el margen?", "¿nos alcanza para pagar la nómina?", "¿qué harías primero?".</li></ul><p><button onclick="presentar()">▶ Iniciar presentación</button></p></div>`}
+function slides(){const I=S.inf,J=lineas(),R=indic(J),f=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}),L=a=>{const x=a.filter(y=>(y||'').trim());return x.length?'<ul>'+x.map(y=>`<li>${esc(y)}</li>`).join('')+'</ul>':'<p><i>Sin diligenciar</i></p>'};
+ const key=['rc','en','mn','roe','dc','pe'].map(k=>R.I.find(i=>i.k===k));
+ return[
+ `<h1>Informe ejecutivo financiero</h1><p style="font-size:clamp(20px,3vw,34px)">${esc(E.nombre)}</p><p>Octubre de 2026</p><p style="opacity:.8">Presenta: ${esc(S.nombre)} · ${f}</p>`,
+ `<h2>Resumen ejecutivo</h2><p>${esc(I.res||'Sin diligenciar').replace(/\n/g,'<br>')}</p>`,
+ `<h2>Cifras clave del mes</h2><div class="kp"><div><span>Ventas</span><b>${fmt(R.V)}</b></div><div><span>Utilidad bruta</span><b>${fmt(R.UB)}</b></div><div><span>Utilidad neta</span><b>${fmt(R.UN)}</b></div><div><span>Total activos</span><b>${fmt(R.act)}</b></div><div><span>Total pasivos</span><b>${fmt(R.pas)}</b></div><div><span>Patrimonio</span><b>${fmt(R.pat)}</b></div></div>`,
+ `<h2>Indicadores principales</h2><div class="it">${key.map(i=>`<div><span>${i.n}</span><b>${xv(i.v,i.u)} ${i.s==='g'?'🟢':i.s==='y'?'🟡':i.s==='r'?'🔴':''}</b><span style="font-size:14px">${esc(S.int[i.k]||'')}</span></div>`).join('')}</div>`,
+ `<h2>Hallazgos principales</h2>${L(I.hall)}`,`<h2>Riesgos</h2>${L(I.ries)}`,
+ `<h2>Recomendaciones</h2>${I.rec.filter(r=>(r.a||'').trim()).length?'<ul>'+I.rec.filter(r=>(r.a||'').trim()).map(r=>`<li>${esc(r.a)}${r.r?' — <b>'+esc(r.r)+'</b>':''}${r.p?' · '+esc(r.p):''}</li>`).join('')+'</ul>':'<p><i>Sin diligenciar</i></p>'}`,
+ `<h2>Conclusión</h2><p>${esc(I.con||'Sin diligenciar').replace(/\n/g,'<br>')}</p><p style="margin-top:30px;font-size:clamp(22px,3vw,36px)">¿Preguntas? 🙋</p>`]}
+function presentar(){sl=0;T0=Date.now();$('#pres').style.display='flex';drawSl();tick()}
+function drawSl(){const S2=slides();sl=Math.max(0,Math.min(S2.length-1,sl));$('#pres').innerHTML=`<div class="sl">${S2[sl]}</div><div class="ft"><span>${esc(E.nombre)}</span><span id="tm"></span><span><button class="gr s" onclick="mov(-1)">← Anterior</button> <button class="gr s" onclick="mov(1)">Siguiente →</button> <button class="gr s" onclick="cerrarP()">Salir</button></span><span>${sl+1} / ${S2.length}</span></div>`;tick()}
+function mov(d){sl+=d;drawSl()}function cerrarP(){$('#pres').style.display='none'}
+function tick(){const t=$('#tm');if(!t)return;const s=Math.floor((Date.now()-T0)/1000);t.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+setInterval(()=>{if($('#pres').style.display==='flex')tick()},1000);
+document.addEventListener('keydown',e=>{if($('#pres').style.display!=='flex')return;if(e.key==='ArrowRight'||e.key===' ')mov(1);else if(e.key==='ArrowLeft')mov(-1);else if(e.key==='Escape')cerrarP()});
+arrancar();
+</script>
+</body>
+</html>
