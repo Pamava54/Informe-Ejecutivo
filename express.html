@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica exprés · PAMAVA</title><link rel="stylesheet" href="estilo.css"></head><body>
+<div class="wm">PAMAVA soluciones</div>
+<div id="app"><div class="top"><div><span class="brand">PAMAVA soluciones</span><div class="sm mu" style="color:#fff">Práctica exprés</div></div></div>
+ <div class="login" style="max-width:520px">
+  <div class="card"><h2>⚡ Práctica exprés de análisis financiero</h2>
+   <p class="mu">En unas <b>2 horas</b> registras las operaciones clave de tu empresa, ves cómo se arman solos los estados financieros, analizas los indicadores y entregas un <b>informe ejecutivo</b> como si fuera para la junta.</p>
+   <label class="sm mu">Tu nombre completo</label><input id="nom" placeholder="Ej: Ana María Pérez Gómez" style="width:100%;margin:4px 0 10px">
+   <label class="sm mu">Tu código de empresa</label><input id="cod" placeholder="Ej: EX-7K4M2Q" style="width:100%;margin:4px 0 10px" autocomplete="off">
+   <button id="go" style="width:100%">Entrar a mi empresa</button>
+   <p id="msg" class="sm" style="color:#b91c1c;min-height:20px"></p>
+   <div class="note sm">El código te lo entrega tu profesor. Tu trabajo se guarda solo en este equipo y, si hay conexión, también en la nube.</div>
+  </div></div></div>
+<script>/* © 2026 Gabriel Torres Oviedo – PAMAVA. Todos los derechos reservados. */
+(function(){var H=location.hostname,OK=['pamava54.github.io','localhost','127.0.0.1'];
+ if(H&&OK.indexOf(H)<0){document.body.innerHTML='<div style="font-family:Arial;text-align:center;padding:50px"><h2>Copia no autorizada</h2><p>Este software es propiedad de Gabriel Torres Oviedo (PAMAVA) y esta no es su dirección oficial.</p></div>';throw new Error('Dominio no autorizado')}})();</script>
+<script src="core.js"></script><script src="evdata.js"></script>
+<script>
+const HASHES=["669d4a0f133da0d47537825e02c8392a942f3ddec15b8548867bb6a541476a67", "98aad064659a489c52df711c8f83665a0e81202c2d27f51f15fdc38edd8effb9", "abf7113512c753f58b4f32b81f359a2f4ddb5b333c58b389e27054c7084502b0", "894b55a22861be75d433fbb25b05c550eab1e06458371c640774c980c2afa7cb", "e4567cd4b23e831ac60f37d69a9f6f082eebc30e7047f50f4a74de79d2e7a5bd", "718fc6a14fe7610079b0a25983e24fe92aa4f6f7e2367b20a7aa5ed02cd7daab", "ee35b30056754b113fea94dd0d0142ca874400ab699139b1f5dde9bb8c3f0922", "6a8e8731c5d8ead81b6f48dd8009ecf9a98fd375f80ae80c85e758a26d3451ca", "fec7a50635305bacee313b751aa494e8f166bad897a9fead43de62f12f1f4052", "0fb3ebec31353415bb2ac51bb6789aa97ae7721494d8be648101c37040236fa7"];
+async function h(s){const b=new TextEncoder().encode("PAMAVA-EV|"+s.trim().toUpperCase());const d=await crypto.subtle.digest("SHA-256",b);return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function entrar(){
+ const nom=document.getElementById("nom").value.trim(),cod=document.getElementById("cod").value,m=document.getElementById("msg");
+ if(nom.length<3){m.textContent="Escribe tu nombre completo.";return}
+ const i=HASHES.indexOf(await h(cod));
+ if(i<0){m.textContent="Ese código no existe. Revísalo con tu profesor.";return}
+ const n=i+1;if(!window.EXDATA||!EXDATA[n]){m.textContent="La práctica de esta empresa no está disponible.";return}
+ sessionStorage.setItem("pamava_ev_ses",JSON.stringify({rol:"est",n:n,ex:1,nombre:nom}));
+ location.href="simulador.html";}
+document.getElementById("go").onclick=entrar;
+document.getElementById("cod").addEventListener("keydown",e=>{if(e.key==="Enter")entrar()});
+</script></body></html>
